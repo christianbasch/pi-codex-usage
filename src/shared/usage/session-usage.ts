@@ -53,6 +53,9 @@ export interface SessionCreditUsage {
 }
 
 const RATE_CARDS: Readonly<Record<string, RateCard>> = {
+  'gpt-6.3-astra': { input: 200, cachedInput: 10, output: 1000 },
+  'gpt-6.2-astra': { input: 200, cachedInput: 10, output: 1000 },
+  'gpt-6.2-sol': { input: 50, cachedInput: 2.5, output: 250 },
   'gpt-6-astra': { input: 250, cachedInput: 25, output: 1250 },
   'gpt-6-sol': { input: 50, cachedInput: 5, output: 250 },
   'gpt-6.1-sol': { input: 50, cachedInput: 2.5, output: 250 },
@@ -98,10 +101,19 @@ function getDiagnosticServiceTier(
   return 'default';
 }
 
+const FAST_MODE_MODELS = new Set([
+  'gpt-6.3-astra',
+  'gpt-6.2-astra',
+  'gpt-6.2-sol',
+  'gpt-6.1-terra',
+  'gpt-6.1-sol',
+  'gpt-6-astra',
+  'gpt-6-sol',
+  'gpt-6-luna',
+]);
+
 function priorityMultiplier(model: string): number {
-  if (/^(?:gpt-6\.1-(?:terra|sol)|gpt-6-(?:astra|sol|luna))$/.test(model))
-    return 2;
-  return 1;
+  return FAST_MODE_MODELS.has(model) ? 2 : 1;
 }
 
 function estimateResponseCredits(

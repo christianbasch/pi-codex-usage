@@ -45,6 +45,9 @@ function assistant(
 describe('session credit usage', () => {
   describe('estimateSessionCredits', () => {
     it.each([
+      { model: 'gpt-6.3-astra', input: 200, cachedInput: 10, output: 1_000 },
+      { model: 'gpt-6.2-astra', input: 200, cachedInput: 10, output: 1_000 },
+      { model: 'gpt-6.2-sol', input: 50, cachedInput: 2.5, output: 250 },
       { model: 'gpt-6-astra', input: 250, cachedInput: 25, output: 1_250 },
       { model: 'gpt-6-sol', input: 50, cachedInput: 5, output: 250 },
       { model: 'gpt-6.1-sol', input: 50, cachedInput: 2.5, output: 250 },
@@ -78,25 +81,31 @@ describe('session credit usage', () => {
       expect(usage.totalCredits).toBe(total);
     });
 
-    it('applies the GPT-6.1 Terra Priority multiplier to all token rates', () => {
+    it.each([
+      { model: 'gpt-6.3-astra', input: 400, cachedInput: 20, output: 2_000 },
+      { model: 'gpt-6.2-astra', input: 400, cachedInput: 20, output: 2_000 },
+      { model: 'gpt-6.2-sol', input: 100, cachedInput: 5, output: 500 },
+      { model: 'gpt-6.1-terra', input: 50, cachedInput: 2.5, output: 250 },
+    ])('applies the $model Priority multiplier to all token rates', (rates) => {
       const usage = estimateSessionCredits([
         assistant(
-          'gpt-6.1-terra',
+          rates.model,
           { input: 1_000_000, cacheRead: 1_000_000, output: 1_000_000 },
           'priority'
         ),
       ]);
+      const total = rates.input + rates.cachedInput + rates.output;
 
       expect(usage.models[0]).toMatchObject({
-        model: 'gpt-6.1-terra',
-        inputCredits: 50,
-        cachedInputCredits: 2.5,
-        outputCredits: 250,
-        credits: 302.5,
+        model: rates.model,
+        inputCredits: rates.input,
+        cachedInputCredits: rates.cachedInput,
+        outputCredits: rates.output,
+        credits: total,
         priorityResponses: 1,
         priced: true,
       });
-      expect(usage.totalCredits).toBe(302.5);
+      expect(usage.totalCredits).toBe(total);
     });
 
     it('converts each Codex response using uncached, cached, and output rates', () => {

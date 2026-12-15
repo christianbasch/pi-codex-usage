@@ -118,13 +118,15 @@ response's uncached input, cached input, and output tokens with the [Codex rate
 card](https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing#chatgpt-work-and-codex). A response is charged to the model that generated it, so context resent
 after a model switch is charged to the new model.
 
-Fast (priority) responses use a 2× multiplier for GPT-6.3 Astra, GPT-6.1 Terra,
-GPT-6.1 Sol, GPT-6 Astra, GPT-6 Sol, and GPT-6 Luna. Cache writes are free and
+Fast (priority) estimates use the default 2× multiplier for GPT-6.3 Astra,
+GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6.1 Sol, GPT-6 Astra, GPT-6 Sol,
+and GPT-6 Luna. Promotional pricing is not included. Cache writes are free and
 ignored. The estimate reads the requested tier from `codex-service-tier`
 diagnostics. Responses from other providers are excluded; models without a rate
-card remain in the table without estimated credit values. Attributed Codex background usage entries are
-included at default rates because they do not record a service tier. Compaction
-and branch-summary usage is excluded because those entries lack model attribution.
+card remain in the table without estimated credit values. Attributed Codex
+background usage entries are included at default rates because they do not
+record a service tier. Compaction and branch-summary usage is excluded because
+those entries lack model attribution.
 
 ### Chart
 

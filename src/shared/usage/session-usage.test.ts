@@ -83,6 +83,8 @@ describe('session credit usage', () => {
 
     it.each([
       { model: 'gpt-6.3-astra', input: 400, cachedInput: 20, output: 2_000 },
+      { model: 'gpt-6.2-astra', input: 400, cachedInput: 20, output: 2_000 },
+      { model: 'gpt-6.2-sol', input: 100, cachedInput: 5, output: 500 },
       { model: 'gpt-6.1-terra', input: 50, cachedInput: 2.5, output: 250 },
     ])('applies the $model Priority multiplier to all token rates', (rates) => {
       const usage = estimateSessionCredits([

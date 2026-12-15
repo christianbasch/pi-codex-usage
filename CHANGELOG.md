@@ -4,7 +4,7 @@
 
 ### Added
 
-- Add Codex session credit rates for GPT-6.3 Astra, GPT-6.2 Astra, and GPT-6.2 Sol, including the 2× Fast-mode multiplier for GPT-6.3 Astra.
+- Add Codex session credit rates for GPT-6.3 Astra, GPT-6.2 Astra, and GPT-6.2 Sol, using the default 2× Fast-mode multiplier for all three.
 
 ### Fixed
 

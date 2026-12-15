@@ -101,14 +101,19 @@ function getDiagnosticServiceTier(
   return 'default';
 }
 
+const FAST_MODE_MODELS = new Set([
+  'gpt-6.3-astra',
+  'gpt-6.2-astra',
+  'gpt-6.2-sol',
+  'gpt-6.1-terra',
+  'gpt-6.1-sol',
+  'gpt-6-astra',
+  'gpt-6-sol',
+  'gpt-6-luna',
+]);
+
 function priorityMultiplier(model: string): number {
-  if (
-    /^(?:gpt-6\.3-astra|gpt-6\.1-(?:terra|sol)|gpt-6-(?:astra|sol|luna))$/.test(
-      model
-    )
-  )
-    return 2;
-  return 1;
+  return FAST_MODE_MODELS.has(model) ? 2 : 1;
 }
 
 function estimateResponseCredits(
